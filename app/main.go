@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"net"
-	"os"
 )
 
 func main() {
@@ -17,9 +16,9 @@ func main() {
 		conn, err := listener.Accept()
 		if err != nil {
 			fmt.Println("Accept error:", err)
-			os.Exit(1)
+			continue
 		}
-		
+
 		fmt.Println("Client connected:", conn.RemoteAddr())
 		conn.Write([]byte("+PONG\r\n"))
 		conn.Close()

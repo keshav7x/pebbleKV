@@ -17,24 +17,16 @@ func main() {
 	for {
 		conn, err := listener.Accept()
 		if err != nil {
-
 			fmt.Println("Error accepting connection: ", err.Error())
-
 			os.Exit(1)
-
 		}
-
 		buf := make([]byte, 1024)
 		for {
-
-			_, err := conn.Read(buf)
-
+			n, err := conn.Read(buf)
 			if err != nil {
-
 				break
-
 			}
-
+			fmt.Println(string(buf[:n]))
 			conn.Write([]byte("+PONG\r\n"))
 
 		}

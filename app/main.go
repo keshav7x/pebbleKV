@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net"
+	"os"
 )
 
 func main() {
@@ -12,16 +13,32 @@ func main() {
 	}
 	defer listener.Close()
 	fmt.Println("Redis listening on :6379")
+
 	for {
 		conn, err := listener.Accept()
 		if err != nil {
-			fmt.Println("Accept error:", err)
-			continue
+
+			fmt.Println("Error accepting connection: ", err.Error())
+
+			os.Exit(1)
+
 		}
 
-		fmt.Println("Client connected:", conn.RemoteAddr())
-		conn.Write([]byte("+PONG\r\n"))
-		conn.Close()
+		buf := make([]byte, 1024)
+		for {
+
+			_, err := conn.Read(buf)
+
+			if err != nil {
+
+				break
+
+			}
+
+			conn.Write([]byte("+PONG\r\n"))
+
+		}
+
 	}
 
 }
